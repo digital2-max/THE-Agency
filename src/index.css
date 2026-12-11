@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Sora", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", "Playfair Display", Georgia, serif;
+
+  --color-night-950: #03101b;
+  --color-night-900: #051726;
+  --color-night-800: #08213a;
+  --color-night-700: #0b2a47;
+  --color-cream: #f4efe4;
+  --color-cream-2: #ebe4d4;
+  --color-ink: #0b3a53;
+  --color-teal: #1f8fae;
+  --color-teal-light: #3fc1e0;
+  --color-flame: #f26b3a;
+  --color-gold: #f5b942;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    background: #03101b;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: #051726;
+    color: #f4efe4;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+  }
+
+  html[dir="rtl"] body,
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] h4,
+  html[dir="rtl"] .font-display {
+    font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+    letter-spacing: 0;
+  }
+
+  html[dir="rtl"] .font-serif {
+    font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  html[dir="rtl"] * {
+    letter-spacing: 0 !important;
+  }
+
+  ::selection {
+    background: #f5b942;
+    color: #051726;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #f5b942;
+    outline-offset: 3px;
+  }
+}
+
+/* ---------- Brand utilities ---------- */
+.gt {
+  background: linear-gradient(100deg, #3fc1e0 0%, #f26b3a 55%, #f5b942 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gt-warm {
+  background: linear-gradient(100deg, #f5b942 0%, #f26b3a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-grad {
+  background: linear-gradient(100deg, #f26b3a 0%, #f5b942 100%);
+  color: #1b0e05;
+}
+
+.btn-grad:hover {
+  box-shadow: 0 18px 40px -12px rgba(242, 107, 58, 0.65);
+}
+
+.grid-paper {
+  background-color: #f4efe4;
+  background-image:
+    linear-gradient(rgba(11, 58, 83, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 58, 83, 0.07) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+
+/* Fine film grain — adds depth to large dark areas. */
+.noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.mesh {
+  background:
+    radial-gradient(38% 42% at 12% 28%, rgba(31, 143, 174, 0.55), transparent 70%),
+    radial-gradient(34% 38% at 88% 20%, rgba(242, 107, 58, 0.5), transparent 70%),
+    radial-gradient(24% 26% at 100% 0%, rgba(245, 185, 66, 0.4), transparent 70%),
+    radial-gradient(46% 46% at 30% 100%, rgba(13, 79, 117, 0.7), transparent 70%);
+  filter: blur(28px);
+  animation: drift 22s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  to {
+    transform: translate(4%, 3%) rotate(6deg) scale(1.1);
+  }
+}
+
+/* ---------- Scroll reveal ---------- */
+.rv {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.85s ease,
+    transform 0.85s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.rv.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Motion ---------- */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 42s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: spin 70s linear infinite;
+}
+
+.spin-rev {
+  animation: spin 70s linear infinite reverse;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+    filter: blur(6px);
+  }
+}
+
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .rv {
+    opacity: 1;
+    transform: none;
+  }
+}
